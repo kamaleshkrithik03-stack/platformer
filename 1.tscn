@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://2nks2et3ctoq"]
+
+[ext_resource type="Texture2D" uid="uid://jop6j4ht2ai5" path="res://cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTAzL2pvYjk3MS1lbGVtZW50LTE1OS1wLnBuZw.png" id="1_8xuhg"]
+
+[node name="main" type="Node2D" unique_id=1591103118]
+
+[node name="bg" type="ColorRect" parent="." unique_id=705234540]
+offset_right = 1152.0
+offset_bottom = 647.0
+color = Color(0, 0, 0.16862746, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1772404368]
+offset_left = 485.0
+offset_top = 93.0
+offset_right = 658.0
+offset_bottom = 144.0
+theme_override_colors/font_color = Color(1, 0.3137255, 0, 1)
+theme_override_font_sizes/font_size = 37
+text = "Jumpster!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="pumpkins" type="Node2D" parent="." unique_id=575894143]
+
+[node name="Sprite2D" type="Sprite2D" parent="pumpkins" unique_id=148597880]
+position = Vector2(137.00002, 145.99998)
+rotation = -0.74700093
+scale = Vector2(0.06749999, 0.074999996)
+texture = ExtResource("1_8xuhg")
+
+[node name="Sprite2D2" type="Sprite2D" parent="pumpkins" unique_id=1247596519]
+position = Vector2(915, 221)
+rotation = -6.2831855
+scale = Vector2(0.05622328, 0.07825377)
+skew = 0.10485852
+texture = ExtResource("1_8xuhg")
