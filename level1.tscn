@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://1w70lyegi6xn"]
+
+[ext_resource type="Texture2D" uid="uid://jop6j4ht2ai5" path="res://cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTAzL2pvYjk3MS1lbGVtZW50LTE1OS1wLnBuZw.png" id="1_jwv3a"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jpyye"]
+radius = 23.086792
+
+[node name="main" type="Node2D" unique_id=753190998]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1057731365]
+offset_right = 4902.0
+offset_bottom = 662.0
+color = Color(0, 0, 0.16862746, 1)
+
+[node name="pumpkins" type="Area2D" parent="." unique_id=1480163773]
+
+[node name="pumkin" type="Sprite2D" parent="pumpkins" unique_id=1387867867]
+position = Vector2(133.75, 64)
+scale = Vector2(0.050500005, 0.054)
+texture = ExtResource("1_jwv3a")
+
+[node name="collision" type="CollisionShape2D" parent="pumpkins" unique_id=569151981]
+position = Vector2(134, 68)
+shape = SubResource("CircleShape2D_jpyye")
