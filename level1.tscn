@@ -1,15 +1,31 @@
 [gd_scene format=3 uid="uid://1w70lyegi6xn"]
 
 [ext_resource type="Texture2D" uid="uid://jop6j4ht2ai5" path="res://cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTAzL2pvYjk3MS1lbGVtZW50LTE1OS1wLnBuZw.png" id="1_jwv3a"]
+[ext_resource type="Texture2D" uid="uid://cvqxjvp671t1i" path="res://pixel-samurai.png" id="2_dopym"]
+[ext_resource type="Texture2D" uid="uid://djlr3l0ndmydr" path="res://—Pngtree—red brick wall in cartoon_23870387.png" id="2_ootpb"]
+[ext_resource type="Texture2D" uid="uid://27akrfflr56e" path="res://images (1).png" id="4_v38iq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jpyye"]
 radius = 23.086792
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jpyye"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jpyye"]
+size = Vector2(217.5, 23)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_orua6"]
+size = Vector2(105, 21.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o88mx"]
+size = Vector2(68, 127)
+
 [node name="main" type="Node2D" unique_id=753190998]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1057731365]
-offset_right = 4902.0
-offset_bottom = 662.0
+offset_left = -3.0
+offset_top = 4.0
+offset_right = 4899.0
+offset_bottom = 666.0
 color = Color(0, 0, 0.16862746, 1)
 
 [node name="pumpkins" type="Area2D" parent="." unique_id=1480163773]
@@ -22,3 +38,59 @@ texture = ExtResource("1_jwv3a")
 [node name="collision" type="CollisionShape2D" parent="pumpkins" unique_id=569151981]
 position = Vector2(134, 68)
 shape = SubResource("CircleShape2D_jpyye")
+
+[node name="all platforms" type="Node2D" parent="." unique_id=1607830402]
+
+[node name="platforms" type="StaticBody2D" parent="all platforms" unique_id=1604779214]
+physics_material_override = SubResource("PhysicsMaterial_jpyye")
+
+[node name="ColorRect" type="ColorRect" parent="all platforms/platforms" unique_id=1893137241]
+offset_left = 4.0
+offset_top = 479.0
+offset_right = 222.0
+offset_bottom = 501.0
+color = Color(0.12550154, 0.35948494, 0.22719598, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="all platforms/platforms" unique_id=2079495254]
+position = Vector2(113.25, 489.5)
+shape = SubResource("RectangleShape2D_jpyye")
+
+[node name="platform2" type="StaticBody2D" parent="all platforms" unique_id=1611343083]
+
+[node name="ColorRect" type="ColorRect" parent="all platforms/platform2" unique_id=992473384]
+offset_left = 334.0
+offset_top = 405.0
+offset_right = 438.0
+offset_bottom = 420.0
+color = Color(0.1254902, 0.36078432, 0.22745098, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="all platforms/platform2" unique_id=929625831]
+position = Vector2(386.5, 414)
+shape = SubResource("RectangleShape2D_orua6")
+
+[node name="obstacles" type="Node2D" parent="." unique_id=420554799]
+position = Vector2(3, -6)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="obstacles" unique_id=2025055991]
+
+[node name="brick" type="Sprite2D" parent="obstacles/StaticBody2D" unique_id=1281125465]
+position = Vector2(563.00006, 367)
+scale = Vector2(0.028833315, 0.08829168)
+texture = ExtResource("2_ootpb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="obstacles/StaticBody2D" unique_id=1643825551]
+position = Vector2(565, 370.5)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_o88mx")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1066103744]
+position = Vector2(132, 433)
+scale = Vector2(0.13020833, 0.12500001)
+texture = ExtResource("2_dopym")
+
+[node name="trees" type="Node2D" parent="." unique_id=365318229]
+
+[node name="Sprite2D" type="Sprite2D" parent="trees" unique_id=627494060]
+position = Vector2(32.000004, 392)
+scale = Vector2(0.32886904, 0.3852969)
+texture = ExtResource("4_v38iq")
