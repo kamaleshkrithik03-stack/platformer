@@ -323,6 +323,23 @@ height = 832.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_orua6"]
 radius = 12.064932
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5j5gb"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.101960786, 0.101960786, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.53731644, 0.049684666, 1.0107458e-06, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 5
+
 [node name="main" type="Node2D" unique_id=753190998]
 script = ExtResource("1_usj0q")
 
@@ -575,3 +592,10 @@ texture = ExtResource("5_v8kj3")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="coins/coins10" unique_id=870896262]
 position = Vector2(1373, 59)
 shape = SubResource("CircleShape2D_orua6")
+
+[node name="reset" type="Button" parent="." unique_id=525583340]
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_5j5gb")
+text = "  Reset  "
+icon_alignment = 1
