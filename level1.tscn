@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://1w70lyegi6xn"]
 
 [ext_resource type="Texture2D" uid="uid://jop6j4ht2ai5" path="res://cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTAzL2pvYjk3MS1lbGVtZW50LTE1OS1wLnBuZw.png" id="1_jwv3a"]
+[ext_resource type="Script" uid="uid://c20kfo24rfef" path="res://level_1.gd" id="1_usj0q"]
+[ext_resource type="Script" uid="uid://bggps4io63su5" path="res://pumpkins.gd" id="2_5j5gb"]
 [ext_resource type="Texture2D" uid="uid://djlr3l0ndmydr" path="res://—Pngtree—red brick wall in cartoon_23870387.png" id="2_ootpb"]
+[ext_resource type="Texture2D" uid="uid://dkfwooqw3s4vq" path="res://assets/player/HURT.png" id="4_i2041"]
 [ext_resource type="Texture2D" uid="uid://c8vhusew2b3wj" path="res://assets/player/IDLE.png" id="4_v8kj3"]
 [ext_resource type="Texture2D" uid="uid://27akrfflr56e" path="res://images (1).png" id="4_v38iq"]
+[ext_resource type="Texture2D" uid="uid://b5ka85b1x6arc" path="res://assets/player/ATTACK 1.png" id="4_xy4tn"]
 [ext_resource type="Texture2D" uid="uid://6b713gf2w8y1" path="res://assets/player/RUN.png" id="5_crycw"]
 [ext_resource type="Texture2D" uid="uid://d1bhn5kmpjwln" path="res://coin-pixel-art-free-vector.png" id="5_v8kj3"]
 
@@ -29,6 +33,50 @@ size = Vector2(121, 15)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o88mx"]
 size = Vector2(57.00006, 168)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8chk"]
+atlas = ExtResource("4_xy4tn")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xhed0"]
+atlas = ExtResource("4_xy4tn")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6tyme"]
+atlas = ExtResource("4_xy4tn")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ktasi"]
+atlas = ExtResource("4_xy4tn")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hxcog"]
+atlas = ExtResource("4_xy4tn")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bi6q3"]
+atlas = ExtResource("4_xy4tn")
+region = Rect2(480, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lslib"]
+atlas = ExtResource("4_xy4tn")
+region = Rect2(576, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xm42n"]
+atlas = ExtResource("4_i2041")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6wmxb"]
+atlas = ExtResource("4_i2041")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8652m"]
+atlas = ExtResource("4_i2041")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jy3fw"]
+atlas = ExtResource("4_i2041")
+region = Rect2(0, 0, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v8kj3"]
 atlas = ExtResource("4_v8kj3")
@@ -138,6 +186,49 @@ region = Rect2(0, 0, 96, 96)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_t8chk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xhed0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tyme")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ktasi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hxcog")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bi6q3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lslib")
+}],
+"loop": 1,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xm42n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6wmxb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8652m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jy3fw")
+}],
+"loop": 1,
+"name": &"hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_v8kj3")
 }, {
 "duration": 1.0,
@@ -233,15 +324,17 @@ height = 832.0
 radius = 12.064932
 
 [node name="main" type="Node2D" unique_id=753190998]
+script = ExtResource("1_usj0q")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1057731365]
-offset_left = -4510.0
-offset_top = -3716.0
-offset_right = 392.0
-offset_bottom = -3054.0
+offset_left = -8.0
+offset_top = -3.0
+offset_right = 4894.0
+offset_bottom = 659.0
 color = Color(0, 0, 0.16862746, 1)
 
 [node name="pumpkins" type="Area2D" parent="." unique_id=1480163773]
+script = ExtResource("2_5j5gb")
 
 [node name="pumkin" type="Sprite2D" parent="pumpkins" unique_id=1387867867]
 position = Vector2(133.75, 64)
@@ -362,9 +455,9 @@ position = Vector2(5, 17)
 position = Vector2(130, 425)
 scale = Vector2(1.0026042, 1.1041665)
 sprite_frames = SubResource("SpriteFrames_jpyye")
-animation = &"run"
-frame_progress = 0.51754606
-speed_scale = 3.0
+animation = &"attack"
+frame_progress = 0.8287929
+speed_scale = 2.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="sprite" unique_id=320517455]
 position = Vector2(132, 428)
